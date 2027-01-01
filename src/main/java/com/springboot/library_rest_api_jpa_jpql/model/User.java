@@ -9,18 +9,21 @@ import java.util.List;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "user_id")
     private Long userId;
-    private String name;
+    @Column(name = "user_name")
+    private String userName;
+    private String email;
 
-    @OneToMany(mappedBy = "loans", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<Loan> loans;
 
     public User() {}
 
-    public User(Long userId, String name, List<Loan> loans) {
+    public User(Long userId, String userName, String email) {
         this.userId = userId;
-        this.name = name;
-        this.loans = loans;
+        this.userName = userName;
+        this.email = email;
     }
 
     public Long getUserId() {
@@ -31,28 +34,28 @@ public class User {
         this.userId = userId;
     }
 
-    public String getName() {
-        return name;
+    public String getUserName() {
+        return userName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 
-    public List<Loan> getLoans() {
-        return loans;
+    public String getEmail() {
+        return email;
     }
 
-    public void setLoans(List<Loan> loans) {
-        this.loans = loans;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     @Override
     public String toString() {
         return "User{" +
                 "userId=" + userId +
-                ", name='" + name + '\'' +
-                ", loans=" + loans +
+                ", userName='" + userName + '\'' +
+                ", email='" + email + '\'' +
                 '}';
     }
 }
